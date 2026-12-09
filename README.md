@@ -39,6 +39,7 @@ cambiarlos, sube `SEED_VERSION` y el contenido anterior se sustituye sin tocar l
 
 ## Estado (2026-12-09)
 
+- **Bloque 3:** chat por comunidad, «Mi gratitud» y muro de gratitud (ver más abajo). 31 pruebas en la API.
 - API con **21 pruebas en verde** (`npm test`): directorio, entrada, puerta con llamada, moderación,
   apoyo con código de un uso, avales, passkeys, horarios por zona, alargar, Cafelito, reunión de
   emergencia, cierres automáticos y migración del contenido inicial.
@@ -128,6 +129,53 @@ Acciones de moderación nuevas en `POST /api/mod/salas/:id/accion`: `alargar` (`
   estaba hasta que la moderación la permita.
 - La API pública añade a la sala `autogestion: true` (abierta sin moderación) y `autogestionable: true`
   (se puede empezar ahora). El directorio dice "Reunión autogestionada (sin moderación)".
+
+### Aviso de voto en la sala autogestionada
+Cuando alguien pide que otra persona salga, el servidor manda a toda la sala un mensaje de datos de
+LiveKit (`SendData`, tema `edificios`): «Se ha pedido que <apodo> salga · 1 de 2». No dice quién lo ha
+pedido. Cada persona puede tocar «Pedirlo también». La web solo atiende avisos **sin remitente** (los
+del servidor): uno con el mismo aspecto enviado por alguien de la sala se ignora.
+
+### Chat de cada comunidad (`#/c/:slug/chat`, `web/chat.js`)
+- El chat **no vive en esta API**: es el servicio de Ingobernables de siempre (`../../app`, Cloudflare
+  Pages + D1), ahora con una sala por comunidad (`?sala=<slug>`; `general` sigue siendo la de la web
+  anterior). Su dirección va en `web/config.js` (`window.EDIFICIOS_CHAT`; vacío = sin chat).
+- Seudónimo de 3 a 20 caracteres, **uno para todos los chats** (no se puede suplantar a alguien en otra
+  comunidad). Directo por SSE leído con `fetch` (latido del servidor 8 s, corte del cliente a los 20 s).
+  Cada envío lleva una clave: reintentar no duplica. Avisar a moderación y «no ver sus mensajes».
+- **Moderación por comunidad:** `POST /api/mod/chat/pase` (moderación, coordinación, confianza o
+  administración) devuelve un JWT HS256 de 2 h `{typ:"chat-mod", sub, alias, edificios:[slugs]}` firmado
+  con `CHAT_SECRET`. El chat lo verifica (cabecera `x-pase`) y deja ocultar mensajes, pausar a alguien
+  24 h (solo en ese chat, reversible) y ver los avisos **solo de esas comunidades**. Sin `CHAT_SECRET` el
+  endpoint responde 503 y el chat funciona sin moderación desde aquí.
+- La sala `general` solo se modera con la clave de emergencia del chat (`MODERACION_CLAVE`).
+
+### Mi gratitud (`#/gratitud`) y muro (`#/c/:slug/gratitud`), `web/gratitud.js`
+- **Las listas son las de la web anterior:** misma base de IndexedDB (`ingobernables`), mismo almacén
+  (`gratitud`) y mismo registro `{id, fecha, titulo, elementos[], creado, actualizado}`. Cuando esta web
+  ocupe el origen de la anterior, las listas aparecen solas. La base se abre **sin cambiar su versión**
+  si ya tiene el almacén; si no existe se crea en la versión 2 con los seis almacenes de la web anterior;
+  no se toca ningún otro almacén. Comprobado en navegador en tres casos (v2 con datos, v1 sin gratitud,
+  una versión futura).
+- **PDF** en el propio móvil, equivalente al anterior: pdf-lib + fontkit + PT Serif en `web/vendor`
+  (`npm run vendor` los copia de `../../app`). Se cargan solo al pulsar «Descargar PDF».
+- **Muro:** desde una lista guardada, «Compartir en el muro de <comunidad>», agradecimiento a
+  agradecimiento y con confirmación («lo verá cualquiera que abra el muro…»). API:
+  `GET/POST /api/edificios/:slug/muro`, `POST …/muro/:id/reportar`, y para la moderación de esa comunidad
+  `GET /api/mod/edificios/:slug/muro` y `POST /api/mod/edificios/:slug/muro/:id` (`ocultar`/`mostrar`).
+  Texto de 280 como mucho, caduca a los 30 días, 5 al día por dispositivo (HMAC, no se guarda el
+  identificador) y se rechaza lo que parezca un contacto (correo, enlace, 9 cifras seguidas).
+  En comunidades por invitación hace falta la llave. Un aviso no oculta nada solo: decide la moderación.
+
+### Qué hay que desplegar del bloque 3 (no se ha desplegado nada)
+1. **Cloudflare (proyecto del chat, carpeta `app/`)**, en este orden: aplicar la migración
+   `migrations/0002_salas.sql` a la D1 remota; poner los secretos `CHAT_SECRET` (el mismo que en la
+   Lambda) y `PLATAFORMA_API` (origen de esta API); volver a desplegar (los secretos de Pages solo
+   valen en un despliegue nuevo). Detalle en `../../app/pruebas/LEEME.md`.
+2. **AWS:** `CHAT_SECRET` en la Lambda. `scripts/desplegar-aws.mjs` lo lee de `.env.produccion`, o
+   conserva el de la Lambda, o genera uno (y avisa de que hay que copiarlo a Cloudflare).
+3. **Web:** revisar `window.EDIFICIOS_CHAT` en `web/config.js` (hoy apunta a
+   `https://ingobernables-v1.nabookiestranslations.org`) y subir `web/` con `vendor/` incluido.
 
 ### Privacidad
 - Ni nombres reales, ni IP, ni correos en claro (de quien modera, solo el HMAC de su correo; de quien

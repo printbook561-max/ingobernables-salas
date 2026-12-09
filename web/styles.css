@@ -340,7 +340,7 @@ legend { padding: 0; font-weight: 600; }
 .chat-cab .nota { margin: 0; }
 .normas-chat { padding-left: 20px; margin: 0 0 14px; }
 .normas-chat li { margin: 6px 0; }
-.chat-lista { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.chat-lista { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .msg { position: relative; padding: 8px 52px 10px 14px; border-radius: var(--radio); background: var(--panel); border: 1px solid var(--borde); overflow-wrap: anywhere; }
 .msg.mio { background: var(--panel-2); }
 .msg p { margin: 0; }
@@ -348,7 +348,9 @@ legend { padding: 0; font-weight: 600; }
 .msg-texto { white-space: pre-wrap; }
 .msg-mas { position: absolute; top: 0; right: 0; width: 48px; height: 44px; background: transparent; border: 0; color: var(--suave); font: inherit; font-weight: 700; letter-spacing: 1px; cursor: pointer; border-radius: var(--radio); }
 .msg-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--borde); }
-.msg-menu select { min-height: 44px; flex: 1 1 100%; font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde-fuerte); background: var(--fondo); color: var(--texto); }
+.msg-menu { margin-right: -38px; }
+.msg-menu > * { max-width: 100%; }
+.msg-menu select { min-height: 44px; flex: 1 1 100%; width: 100%; min-width: 0; font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--borde-fuerte); background: var(--fondo); color: var(--texto); }
 .chat-caja { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: var(--fondo); }
 .chat-caja textarea { min-height: 48px; max-height: 40vh; resize: vertical; font: inherit; line-height: 1.4; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borde-fuerte); background: var(--panel); color: var(--texto); min-width: 0; }
 .chat-mod { padding: 12px 16px; margin: 12px 0; border-radius: var(--radio); border: 1px dashed var(--borde-fuerte); }
@@ -367,7 +369,7 @@ legend { padding: 0; font-weight: 600; }
 .g-confirma p { margin: 0 0 8px; }
 #g-compartir .lista li > span:first-child { flex: 1 1 100%; font-weight: 400; overflow-wrap: anywhere; }
 
-.muro { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.muro { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .muro li { padding: 12px 16px; border-radius: var(--radio); background: var(--panel); border: 1px solid var(--borde); overflow-wrap: anywhere; }
 .muro li.oculta { border-style: dashed; background: transparent; }
 .muro p { margin: 0 0 4px; }

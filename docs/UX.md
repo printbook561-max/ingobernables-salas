@@ -168,6 +168,23 @@ Capturas en `docs/capturas/` (390 px oscuro y 320 px claro; `real-livekit-*` son
 - En la lista de moderación cada comunidad dice con qué rol estás. La persona de confianza no ve la
   reunión de emergencia.
 
+### Bloque 3: chat, gratitud y muro (`chat-*`, `gratitud-*`, `muro-*`, `comunidad-pestanas-*`, `auto-aviso-voto-*`)
+- **Tres pestañas en la puerta de cada comunidad:** Reunión, Chat y Gratitud. Enlaces normales, con
+  `aria-current`; el chat y la gratitud son archivos aparte que se cargan al entrar.
+- **Chat:** antes de entrar se ven las normas abiertas (sin contactos, sin datos personales, respeto,
+  024/112 y «puede que nadie lo esté leyendo ahora»). Dentro: estado del directo en texto, caja de
+  escribir pegada abajo, y en cada mensaje ajeno «···» con avisar a moderación (con motivo) y «no ver
+  sus mensajes» (solo en ese móvil). Los mensajes nuevos se anuncian una vez al lector de pantalla.
+- **Quien modera** ve un recuadro discreto «Moderas este chat», la cola de avisos, y en «···» ocultar o
+  pausar 24 h. «Pausar» y «devolver la palabra», no «silenciar» ni «banear».
+- **Mi gratitud:** tres huecos para empezar (hasta 30), guardar, PDF y borrar con dos toques. Dice dónde
+  se guarda («solo en este móvil») y qué pasa si se borran los datos del navegador.
+- **Compartir en el muro** es siempre un paso aparte, de uno en uno, con una confirmación que dice quién
+  lo verá, cuánto tiempo y con qué nombre.
+- **Aviso de voto:** «Se ha pedido que Río salga · 1 de 2», con «Entendido» y «Pedirlo también». A quien
+  se refiere le llega «Se ha pedido que salgas de la reunión».
+- Medido a 320 y 390 px, claro y oscuro: sin desbordes y sin dianas menores de 44 px.
+
 ## Accesibilidad: qué se comprobó
 
 - **Contraste:** `node scripts/contraste.mjs` calcula los 30 pares de color usados, en oscuro y en claro.
@@ -225,9 +242,8 @@ la API.
    pasarlas a entrada libre (se cambia en `#/admin`).
 9. **Reunión de dos personas sin moderación:** con dos no se puede expulsar a nadie (hacen falta 2 votos y
    nadie vota contra sí). Con tres bastan 2. Es lo pedido; conviene saberlo.
-10. **Quien quiere expulsar tiene que decirlo en voz alta.** La pantalla no avisa al resto de que alguien
-    lo ha pedido (no se guarda ni se enseña quién vota). Si se prefiere un aviso anónimo en pantalla
-    ("alguien ha pedido que X salga"), es un cambio pequeño.
+10. **Aviso anónimo de voto (hecho en el bloque 3).** Al pedir una expulsión, toda la sala ve «Se ha pedido que
+    X salga · 1 de 2», sin decir quién lo pide, y puede sumarse con un toque. La persona señalada también lo ve.
 11. **Tras la toma de control, la cámara sigue apagada** para quien ya estaba, hasta que la moderación se
     la permita persona a persona. Alternativa: abrirla a todo el mundo al llegar la moderación.
 12. **Desactivar cuentas es solo de administración.** La coordinación quita roles de su comunidad, pero no
@@ -237,6 +253,22 @@ la API.
 14. **Invitar a quien ya tiene cuenta** le añade el rol sin que tenga que aceptarlo (recibe un aviso).
 15. **Editar una comunidad del contenido inicial** desde el panel hace que deje de actualizarse con
     `api/seed.js`: desde entonces manda el panel.
+
+### Del bloque 3
+16. **Seudónimo único para todos los chats.** Ventaja: nadie se hace pasar por otra persona en otra
+    comunidad y quien ya tenía seudónimo lo conserva. Coste: un nombre en uso no está libre en ninguna.
+17. **La sala `general` del chat** solo se modera con la clave de emergencia; el pase vale para comunidades.
+18. **Pausar a alguien en el chat** dura 24 h, es por comunidad y se puede deshacer. Límite conocido: quien
+    sale y entra con otro seudónimo vuelve a poder escribir (no guardamos nada que lo impida).
+19. **Los avisos no ocultan nada solos**, ni en el chat ni en el muro: decide una persona.
+20. **El muro rechaza lo que parece un contacto** (correo, enlace, 9 cifras seguidas). Puede rechazar
+    alguna frase inocente con números largos.
+21. **El muro lo lee cualquiera** en comunidades abiertas (sin seudónimo ni entrada); en las de invitación
+    hace falta la llave. Las comunidades ocultas no tienen chat ni muro visibles.
+22. **El PDF de gratitud sigue diciendo «Ingobernables»** y lleva su marca, igual que el anterior.
+23. **«Mi gratitud» se enlaza desde la portada** («Para ti»), no desde cada comunidad.
+24. **Dirección del chat:** `web/config.js` apunta a `ingobernables-v1…`; si el chat se queda en otro
+    dominio, hay que cambiarla y añadir el origen de la web a la lista de CORS del chat.
 
 ## Pendiente
 
