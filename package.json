@@ -1,0 +1,19 @@
+{
+  "name": "edificios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Edificios de salas de apoyo moderadas (LiveKit). Cada edificio es una comunidad.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "node --env-file-if-exists=.env.local scripts/servidor-local.mjs",
+    "demo": "node scripts/demo-arranca.mjs",
+    "invitacion": "node --env-file-if-exists=.env.local scripts/invitacion.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.0",
+    "livekit-client": "^2.26.3"
+  }
+}

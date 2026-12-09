@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#faf5ec" media="(prefers-color-scheme: light)" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- El título de la pestaña es discreto a propósito: puede verlo quien mire el teléfono. -->
+  <title>Edificios · Salas de apoyo entre iguales</title>
+  <meta name="description" content="Una casa común para recuperarnos en compañía: salas de vídeo entre iguales, con moderación, con apodo y sin registro." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1815'/%3E%3Cpath d='M6 16 16 7l10 9v9H6z' fill='none' stroke='%23f2b866' stroke-width='2.4' stroke-linejoin='round'/%3E%3Crect x='13.5' y='17' width='5' height='8' rx='1' fill='%23f2b866'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <a class="saltar" href="#vista">Ir al contenido</a>
+
+  <!-- Ayuda urgente: siempre visible y en el HTML estático (no depende de JavaScript).
+       Solo números verificados. PENDIENTE: líneas por país (adicciones y crisis); cada número
+       hay que comprobarlo en su fuente oficial antes de publicarlo. No añadir ninguno sin verificar. -->
+  <aside class="crisis" aria-label="Ayuda urgente">
+    <a class="crisis-grupo" href="tel:024"><span>¿Piensas en hacerte daño?</span> <strong>024 (España)</strong></a>
+    <a class="crisis-grupo" href="tel:112"><span>Emergencias</span> <strong>112</strong></a>
+  </aside>
+
+  <header class="top">
+    <a class="marca" href="#/">
+      <svg class="marca-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 16 16 6l11 10v10H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect class="marca-puerta" x="13.25" y="17" width="5.5" height="9" rx="1"/></svg>
+      Edificios
+    </a>
+    <a class="enlace-mod" href="#/mod">Moderación</a>
+  </header>
+
+  <main id="vista" tabindex="-1">
+    <noscript>
+      <h1>Recuperarnos en compañía</h1>
+      <p>Salas de vídeo entre adictos y adictas en recuperación de las drogas, con moderación, con apodo y sin registro.</p>
+      <p>Para entrar a las salas hace falta JavaScript. Actívalo en tu navegador y recarga la página.</p>
+    </noscript>
+    <p class="cargando">Cargando…</p>
+    <p class="cargando cargando-lento">Si tarda mucho, <a href="./">recarga la página</a>.</p>
+  </main>
+
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+
+  <footer class="pie">
+    <!-- Para las ganas de consumir: una pauta, no un teléfono. La línea 024 es de conducta suicida;
+         no se mezcla. PENDIENTE: líneas de adicciones por país, solo verificadas. -->
+    <details class="pauta-pie">
+      <summary>Tengo ganas ahora y no hay reunión abierta</summary>
+      <div id="pauta">
+        <ul>
+          <li>Las ganas suben y bajan, como una ola. Suelen aflojar en unos minutos.</li>
+          <li>Respira despacio: toma aire contando hasta 4 y suéltalo contando hasta 6.</li>
+          <li>Cambia de sitio, bebe agua, muévete un poco.</li>
+          <li>Escribe o llama a alguien de confianza. No tienes que pasarlo a solas.</li>
+        </ul>
+      </div>
+    </details>
+    <p>Apoyo entre iguales, no terapia ni atención médica. Sin registro: no guardamos datos de quienes asisten. Las salas no se graban.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <!-- LiveKit y las passkeys se cargan solo cuando hacen falta (ver carga() en app.js). -->
+  <script src="app.js" defer></script>
+</body>
+</html>

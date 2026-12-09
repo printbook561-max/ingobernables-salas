@@ -1,0 +1,9 @@
+{
+  "name": "Edificios · Salas de apoyo",
+  "short_name": "Edificios",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1b1815",
+  "theme_color": "#1b1815",
+  "lang": "es"
+}

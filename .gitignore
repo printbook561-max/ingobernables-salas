@@ -1,0 +1,4 @@
+node_modules/
+.env.local
+.datos-local.json
+.env.produccion
